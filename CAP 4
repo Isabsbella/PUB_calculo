@@ -1,0 +1,647 @@
+% ============================================
+% CAPÍTULO 4: FUNÇÕES RACIONAIS E RADICAIS
+% NOTAS DE PLANEJAMENTO PARA O CAPÍTULO 4
+% TEMA: FUNÇÕES RACIONAIS E RADICAIS
+% OBJETIVO GERAL DO CAP 4:
+% Expandir o estudo das funções além dos polinômios,
+% introduzindo funções com restrições de domínio,
+% assíntotas e comportamentos não polinomiais.
+
+% TÓPICOS DO CAPÍTULO 4 - FUNÇÕES RACIONAIS E RADICAIS:
+%
+% 1. FUNÇÕES RACIONAIS
+%    - Definição: f(x)=P(x)/Q(x), com Q(x)≠0
+%    - Domínio e restrições
+%    - Zeros da função e singularidades
+%    - Assíntotas verticais, horizontais e oblíquas
+%    - Comportamento gráfico
+%    - Exemplos clássicos: f(x)=1/x e hipérboles
+%
+% 2. ANÁLISE GRÁFICA DE FUNÇÕES RACIONAIS
+%    - Interseções com os eixos
+%    - Tabelas de sinais
+%    - Estudo de comportamento próximo às assíntotas
+%    - Esboço gráfico completo
+%
+% 3. FUNÇÕES RADICAIS
+%    - Definição e exemplos
+%    - Raízes de índice par e ímpar
+%    - Domínio restrito para índices pares
+%    - Imagem das funções radicais
+%    - Transformações gráficas
+%
+% 4. COMPOSIÇÃO E OPERAÇÕES
+%    - Soma, produto e composição
+%    - Composição entre funções polinomiais,
+%      racionais e radicais
+%
+% 5. APLICAÇÕES CONTEXTUALIZADAS
+%    - Velocidade média e taxas inversamente proporcionais
+%    - Escalas e modelos físicos
+%    - Fórmulas geométricas com radicais
+%
+% ESTRUTURA DO CAPÍTULO:
+% 4.1 - Funções Racionais
+% 4.2 - Assíntotas e Análise Gráfica
+% 4.3 - Funções Radicais
+% 4.4 - Operações e Composições
+% 4.5 - Aplicações
+%
+% CONEXÃO COM O CÁLCULO (PREPARAÇÃO):
+% - Assíntotas relacionam-se com limites.
+% - Domínio será fundamental em continuidade.
+% - Funções racionais aparecem em derivadas.
+% - Funções radicais levam ao estudo de expoentes fracionários.
+% ============================================
+
+\chapter{Funções Racionais e Radicais}
+
+% Atualiza o cabeçalho para o Capítulo 4
+\fancyhead[C]{\textbf{Funções Racionais e Radicais}}
+
+\section{Funções Racionais}
+
+No capítulo anterior estudamos as funções polinomiais, definidas por expressões algébricas sem divisões envolvendo a variável. Agora ampliaremos esse estudo introduzindo as \textbf{funções racionais}, que surgem naturalmente quando dividimos dois polinômios.
+
+\textbf{Definição formal:} Uma \textbf{função racional} é toda função da forma:
+\[
+f(x)=\frac{P(x)}{Q(x)},
+\]
+onde \(P(x)\) e \(Q(x)\) são polinômios e \(Q(x)\neq0\).
+
+\textbf{Exemplos:}
+\[
+f(x)=\frac{1}{x}, \qquad
+g(x)=\frac{x+2}{x-3}, \qquad
+h(x)=\frac{x^2-1}{x^2+4}.
+\]
+
+\subsection{Domínio das Funções Racionais}
+
+O principal cuidado com funções racionais é que o denominador não pode ser zero.
+
+\textbf{Exemplo:} Considere
+\[
+f(x)=\frac{x+1}{x-2}.
+\]
+
+O denominador se anula quando:
+\[
+x-2=0 \Rightarrow x=2.
+\]
+
+Logo, o domínio é:
+\[
+D(f)=\mathbb{R}\setminus\{2\}.
+\]
+
+\textbf{Observação:} Toda função racional possui domínio formado pelos números reais, exceto os valores que anulam o denominador.
+
+\section{Assíntotas e Comportamento Gráfico}
+
+As funções racionais frequentemente apresentam retas especiais chamadas \textbf{assíntotas}.
+
+\subsection{Assíntota Vertical}
+
+Ocorre quando o denominador tende a zero e os valores da função crescem indefinidamente.
+
+\textbf{Exemplo:} Na função
+\[
+f(x)=\frac{1}{x},
+\]
+a reta \(x=0\) é uma assíntota vertical.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[->] (-4,0) -- (4,0) node[right] {$x$};
+\draw[->] (0,-4) -- (0,4) node[above] {$y$};
+
+% assíntota vertical
+\draw[dashed] (0,-4) -- (0,4);
+
+% gráfico de f(x) = 1/x
+\draw[domain=0.25:4,smooth,blue,thick] plot (\x,{1/\x});
+\draw[domain=-4:-0.25,smooth,blue,thick] plot (\x,{1/\x});
+
+\node at (0.6,3.6) {\(x=0\)};
+
+\end{tikzpicture}
+\caption{Gráfico da função racional \(f(x)=\dfrac{1}{x}\), com assíntota vertical em \(x=0\) e assíntota horizontal em \(y=0\).}
+\label{fig:assintota-vertical}
+\end{figure}
+
+\subsection{Assíntota Horizontal}
+
+Descreve o comportamento da função quando \(x\to\pm\infty\).
+
+\textbf{Regra geral:}
+\begin{itemize}
+\item Se o grau do numerador for menor que o do denominador:
+\[
+y=0
+\]
+é assíntota horizontal.
+
+\item Se os graus forem iguais:
+\[
+y=\frac{\text{coeficiente líder do numerador}}{\text{coeficiente líder do denominador}}
+\]
+
+\end{itemize}
+
+\textbf{Exemplo:}
+\[
+f(x)=\frac{2x+1}{x-3}
+\]
+tem assíntota horizontal:
+\[
+y=\frac{2}{1}=2.
+\]
+
+\subsection{Esboço de Funções Racionais}
+
+Para esboçar uma função racional:
+
+\begin{enumerate}
+\item Determine o domínio.
+\item Encontre as raízes do numerador.
+\item Identifique assíntotas.
+\item Analise sinais.
+\item Observe o comportamento próximo às assíntotas.
+\end{enumerate}
+
+\textbf{Exemplo:} Esboce:
+\[
+f(x)=\frac{x-1}{x+2}.
+\]
+
+\begin{itemize}
+\item Domínio:
+\[
+\mathbb{R}\setminus\{-2\}
+\]
+
+\item Raiz:
+\[
+x-1=0 \Rightarrow x=1
+\]
+
+\item Assíntota vertical:
+\[
+x=-2
+\]
+
+\item Assíntota horizontal:
+\[
+y=1
+\]
+
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[->] (-6,0) -- (6,0) node[right] {$x$};
+\draw[->] (0,-4) -- (0,4) node[above] {$y$};
+
+% assíntota vertical
+\draw[dashed] (-2,-4) -- (-2,4);
+
+% assíntota horizontal
+\draw[dashed] (-6,1) -- (6,1);
+
+% gráfico
+\draw[domain=-6:-2.3,smooth,blue,thick] plot (\x,{(\x-1)/(\x+2)});
+\draw[domain=-1.7:6,smooth,blue,thick] plot (\x,{(\x-1)/(\x+2)});
+
+\node at (-2.5,3) {\(x=-2\)};
+\node at (-5,1.4) {\(y=1\)};
+
+\end{tikzpicture}
+\caption{Gráfico da função racional \(f(x)=\dfrac{x-1}{x+2}\), com assíntota vertical em \(x=-2\) e assíntota horizontal em \(y=1\).}
+\label{fig:esboco-racional}
+\end{figure}
+
+\section{Funções Radicais}
+
+As funções radicais envolvem raízes algébricas.
+
+\textbf{Definição:} Uma \textbf{função radical} possui a variável dentro de uma raiz:
+\[
+f(x)=\sqrt[n]{P(x)}.
+\]
+
+\textbf{Exemplos:}
+\[
+f(x)=\sqrt{x},\qquad
+g(x)=\sqrt{x-4},\qquad
+h(x)=\sqrt[3]{x+1}.
+\]
+
+\subsection{Domínio de Funções Radicais}
+
+\textbf{Raiz de índice par:} O radicando deve ser não negativo.
+
+\textbf{Exemplo:}
+\[
+f(x)=\sqrt{x-3}
+\]
+
+Exigimos:
+\[
+x-3\ge0\Rightarrow x\ge3.
+\]
+
+Logo:
+\[
+D(f)=[3,\infty).
+\]
+
+\textbf{Raiz de índice ímpar:} Não há restrições.
+
+\[
+f(x)=\sqrt[3]{x}
+\]
+tem domínio:
+\[
+\mathbb{R}.
+\]
+
+\begin{figure}[h]
+\centering
+% raiz quadrada
+\begin{tikzpicture}[scale=0.7]
+\draw[->] (-1,0) -- (5,0) node[right] {$x$};
+\draw[->] (0,-1) -- (0,4) node[above] {$y$};
+\draw[domain=0:4,smooth,blue,thick] plot (\x,{sqrt(\x)});
+\node[blue] at (3,2.4) {\(y=\sqrt{x}\)};
+\end{tikzpicture}
+\hspace{1cm}
+% raiz cúbica
+\begin{tikzpicture}[scale=0.7]
+\draw[->] (-4,0) -- (4,0) node[right] {$x$};
+\draw[->] (0,-3) -- (0,3) node[above] {$y$};
+\draw[domain=-4:4,samples=100,smooth,red,thick] plot (\x,{(\x<0 ? -1 : 1)*abs(\x)^(1/3)});
+\node[red] at (2,1.5) {\(y=\sqrt[3]{x}\)};
+\end{tikzpicture}
+\caption{Comparação entre a função raiz quadrada e a função raiz cúbica.}
+\label{fig:radicais-comparacao}
+\end{figure}
+
+\section{Imagem das Funções Radicais}
+
+A imagem depende da estrutura da raiz.
+
+\begin{itemize}
+\item Para \(f(x)=\sqrt{x}\):
+\[
+\text{Im}(f)=[0,\infty)
+\]
+
+\item Para \(f(x)=\sqrt[3]{x}\):
+\[
+\text{Im}(f)=\mathbb{R}
+\]
+
+\end{itemize}
+
+\section{Operações e Composição}
+
+Funções racionais e radicais podem ser somadas, multiplicadas e compostas.
+
+\textbf{Exemplo de composição:} Se
+\[
+f(x)=\sqrt{x}
+\]
+e
+\[
+g(x)=x+1,
+\]
+então:
+\[
+(f\circ g)(x)=f(g(x))=\sqrt{x+1}.
+\]
+
+O domínio exige:
+\[
+x+1\ge0\Rightarrow x\ge-1.
+\]
+
+\section{Aplicações Contextualizadas}
+
+\subsection{Velocidade Média}
+
+A velocidade média é dada por:
+\[
+v=\frac{d}{t},
+\]
+onde \(d\) é a distância e \(t\) o tempo.
+
+Essa é uma função racional:
+\[
+v(t)=\frac{100}{t}.
+\]
+
+À medida que o tempo aumenta, a velocidade média diminui.
+
+\subsection{Área de um Quadrado}
+
+A área de um quadrado é:
+\[
+A=l^2.
+\]
+
+Se quisermos obter o lado em função da área:
+\[
+l(A)=\sqrt{A}.
+\]
+
+Essa relação define uma função radical.
+
+\section{Exercícios}
+
+\subsection*{Nível Básico - Fixação}
+
+\begin{enumerate}
+\item Determine o domínio:
+\begin{enumerate}
+    \item \(f(x)=\dfrac{1}{x-5}\)
+    \item \(g(x)=\sqrt{x+2}\)
+    \item \(h(x)=\dfrac{x+1}{x^2-9}\)
+\end{enumerate}
+
+\item Determine as assíntotas:
+\begin{enumerate}
+    \item \(f(x)=\dfrac{1}{x}\)
+    \item \(g(x)=\dfrac{2x+1}{x-4}\)
+\end{enumerate}
+
+\item Resolva:
+\[
+\sqrt{x-1}=3
+\]
+
+\item Determine a imagem:
+\begin{enumerate}
+    \item \(f(x)=\sqrt{x}\)
+    \item \(g(x)=\dfrac{1}{x}\)
+\end{enumerate}
+
+\item Determine o domínio da composição:
+\[
+(f\circ g)(x)=\sqrt{\frac{1}{x-2}}
+\]
+
+\end{enumerate}
+
+\subsection*{Gabarito - Nível Básico}
+
+\begin{enumerate}
+\item
+\begin{enumerate}
+    \item \(\mathbb{R}\setminus\{5\}\)
+    \item \([-2,\infty)\)
+    \item \(\mathbb{R}\setminus\{-3,3\}\)
+\end{enumerate}
+
+\item
+\begin{enumerate}
+    \item Vertical: \(x=0\), horizontal: \(y=0\)
+    \item Vertical: \(x=4\), horizontal: \(y=2\)
+\end{enumerate}
+
+\item
+\[
+x-1=9
+\Rightarrow x=10
+\]
+
+\item
+\begin{enumerate}
+    \item \([0,\infty)\)
+    \item \(\mathbb{R}\setminus\{0\}\)
+\end{enumerate}
+
+\item
+\[
+\frac{1}{x-2}\ge0
+\]
+Como o numerador é positivo:
+\[
+x-2>0
+\Rightarrow x>2
+\]
+
+\end{enumerate}
+
+\subsection*{Nível Intermediário - Aplicações}
+
+\begin{enumerate}
+\item Esboce o gráfico:
+\[
+f(x)=\frac{x}{x-1}
+\]
+
+\item Determine o domínio:
+\[
+f(x)=\sqrt{\frac{x-1}{x+2}}
+\]
+
+\item Resolva:
+\[
+\sqrt{2x+3}=x
+\]
+
+\item Determine os pontos de interseção com os eixos:
+\[
+f(x)=\frac{x-2}{x+1}
+\]
+
+\item Uma máquina produz uma peça em
+\[
+T(n)=\frac{120}{n}
+\]
+minutos por operador. Interprete o comportamento da função quando o número de operadores aumenta.
+
+\end{enumerate}
+
+\subsection*{Gabarito - Nível Intermediário}
+
+\begin{enumerate}
+\item Assíntota vertical:
+\[
+x=1
+\]
+Assíntota horizontal:
+\[
+y=1
+\]
+
+\item Exigimos:
+\[
+\frac{x-1}{x+2}\ge0
+\]
+Resultado:
+\[
+(-\infty,-2)\cup[1,\infty)
+\]
+
+\item Elevando ao quadrado:
+\[
+2x+3=x^2
+\]
+\[
+x^2-2x-3=0
+\]
+\[
+(x-3)(x+1)=0
+\]
+Testando:
+\[
+x=3
+\]
+é solução válida; \(x=-1\) não satisfaz a equação original.
+
+\item Interseção com eixo \(x\):
+\[
+x-2=0 \Rightarrow x=2
+\]
+Interseção com eixo \(y\):
+\[
+f(0)=-2
+\]
+
+\item Quando o número de operadores aumenta, o tempo diminui. Trata-se de uma relação inversamente proporcional.
+
+\end{enumerate}
+
+\subsection*{Nível Avançado - Desafios}
+
+\begin{enumerate}
+\item Determine os valores de \(x\):
+\[
+\sqrt{x+4}+\sqrt{x-1}=5
+\]
+
+\item Determine domínio e imagem:
+\[
+f(x)=\frac{1}{x^2+1}
+\]
+
+\item Resolva:
+\[
+\sqrt{x+2}=x-2
+\]
+
+\item Estude o comportamento gráfico:
+\[
+f(x)=\frac{x^2-1}{x-1}
+\]
+
+\item Determine o domínio:
+\[
+f(x)=\sqrt{\frac{x^2-9}{x-1}}
+\]
+
+\end{enumerate}
+
+\subsection*{Gabarito - Nível Avançado}
+
+\begin{enumerate}
+\item
+\[
+\sqrt{x+4}=5-\sqrt{x-1}
+\]
+Elevando ao quadrado duas vezes:
+\[
+x=5
+\]
+
+\item
+\[
+D(f)=\mathbb{R}
+\]
+Como:
+\[
+x^2+1\ge1,
+\]
+temos:
+\[
+0<f(x)\le1
+\]
+Logo:
+\[
+\text{Im}(f)=(0,1]
+\]
+
+\item
+\[
+x+2=(x-2)^2
+\]
+\[
+x^2-5x+2=0
+\]
+\[
+x=\frac{5\pm\sqrt{17}}{2}
+\]
+Testando:
+apenas
+\[
+x=\frac{5+\sqrt{17}}{2}
+\]
+satisfaz a equação original.
+
+\item
+\[
+\frac{x^2-1}{x-1}
+=
+\frac{(x-1)(x+1)}{x-1}
+=
+x+1,
+\quad x\neq1.
+\]
+O gráfico é a reta \(y=x+1\), com um ``furo'' no ponto \((1,2)\).
+
+\item Resolver:
+\[
+\frac{x^2-9}{x-1}\ge0.
+\]
+Fatorando:
+\[
+\frac{(x-3)(x+3)}{x-1}\ge0.
+\]
+Resultado:
+\[
+[-3,1)\cup[3,\infty)
+\]
+
+\end{enumerate}
+
+\section{Ferramentas de Apoio}
+
+\begin{itemize}
+\item \textbf{GeoGebra}: \url{https://www.geogebra.org/classic}
+\item \textbf{Desmos}: \url{https://www.desmos.com/calculator}
+\item \textbf{Khan Academy}: \url{https://pt.khanacademy.org/math/algebra2}
+\end{itemize}
+
+\section*{Referências do Capítulo 4}
+
+\begin{flushleft}
+
+BRASIL. \textbf{Exame Nacional do Ensino Médio (ENEM) 2020}. Brasília: INEP, 2020.
+
+\vspace{0.2cm}AFA. \textbf{Concurso de Admissão 2009}. Pirassununga: Academia da Força Aérea, 2009.
+
+\vspace{0.2cm}Khan Academy. \textbf{Rational and Radical Functions}. Disponível em: \url{https://pt.khanacademy.org/math/algebra2}. Acesso em: 20 fev. 2026.
+
+\vspace{0.2cm}GeoGebra. \textbf{Graphing Rational Functions}. Disponível em: \url{https://www.geogebra.org/}. Acesso em: 20 fev. 2026.
+
+\vspace{0.2cm}Desmos. \textbf{Online Graphing Calculator}. Disponível em: \url{https://www.desmos.com/calculator}. Acesso em: 20 fev. 2026.
+
+\vspace{0.2cm}Stewart, James. \textbf{Cálculo}. São Paulo: Cengage Learning, 2017.
+
+\vspace{0.2cm}IEZZI, Gelson et al. \textbf{Fundamentos da Matemática Elementar: Funções}. São Paulo: Atual Editora, 2013.
+
+\end{flushleft}
